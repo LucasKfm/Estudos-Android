@@ -19,6 +19,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.app4funbr.estudosandroid.core.ui.theme.EstudosTheme
 
 /** As quatro demonstrações do artigo, uma por aba. */
 private enum class Demo(val label: String) {
@@ -84,4 +86,10 @@ private fun DemoContent(demo: Demo) {
         Demo.Catalog -> CatalogDemo()
         Demo.Combined -> CombinedDemo()
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ComputedStateOfScreenPreview() {
+    EstudosTheme { ComputedStateOfScreen(onBack = {}) }
 }

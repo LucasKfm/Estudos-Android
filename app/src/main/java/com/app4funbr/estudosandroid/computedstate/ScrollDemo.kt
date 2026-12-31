@@ -28,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import androidx.compose.ui.tooling.preview.Preview
+import com.app4funbr.estudosandroid.core.ui.theme.EstudosTheme
 
 /** Como o botão "ir ao topo" decide se aparece. */
 private enum class ReadMode(val label: String) {
@@ -122,4 +124,10 @@ private fun JumpToTopButton(visible: Boolean, onClick: () -> Unit, modifier: Mod
     AnimatedVisibility(visible = visible, modifier = modifier) {
         ExtendedFloatingActionButton(onClick = onClick) { Text("Voltar ao topo") }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ScrollDemoPreview() {
+    EstudosTheme { ScrollDemo() }
 }

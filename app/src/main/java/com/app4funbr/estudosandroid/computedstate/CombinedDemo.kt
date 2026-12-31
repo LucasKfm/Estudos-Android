@@ -14,6 +14,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
+import com.app4funbr.estudosandroid.core.ui.theme.EstudosTheme
 
 /**
  * Exemplo 4 do artigo: combinar os dois.
@@ -37,4 +39,10 @@ fun CombinedDemo(modifier: Modifier = Modifier) {
 @Composable
 private fun EmptyState() {
     Text("Nenhum produto encontrado.", Modifier.padding(top = 16.dp))
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CombinedDemoPreview() {
+    EstudosTheme { CombinedDemo() }
 }

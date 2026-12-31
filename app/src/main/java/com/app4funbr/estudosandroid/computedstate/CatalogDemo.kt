@@ -16,6 +16,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
+import com.app4funbr.estudosandroid.core.ui.theme.EstudosTheme
 
 /**
  * Exemplo 3 do artigo: catálogo filtrado e agrupado. **Fica com `derivedStateOf`.**
@@ -72,4 +74,10 @@ private fun Summary(totalMatches: Int) {
         style = MaterialTheme.typography.labelLarge,
         modifier = Modifier.padding(top = 8.dp),
     )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CatalogDemoPreview() {
+    EstudosTheme { CatalogDemo() }
 }

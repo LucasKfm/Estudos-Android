@@ -17,6 +17,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
+import com.app4funbr.estudosandroid.core.ui.theme.EstudosTheme
 
 private const val MIN_PASSWORD_LENGTH = 10
 
@@ -61,4 +63,10 @@ private fun SubmitButton(enabled: Boolean) {
     Button(onClick = {}, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
         Text("Criar conta")
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun FormDemoPreview() {
+    EstudosTheme { FormDemo() }
 }

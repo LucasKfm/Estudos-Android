@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.app4funbr.estudosandroid.home.domain.Example
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.ui.tooling.preview.Preview
+import com.app4funbr.estudosandroid.core.ui.theme.EstudosTheme
 
 /** Tela inicial: lista de exemplos disponíveis. Ao tocar em um item, abre o exemplo. */
 @Composable
@@ -29,9 +31,19 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
 ) {
+    HomeContent(examples = viewModel.examples, onExampleClick = onExampleClick, modifier = modifier)
+}
+
+/** Conteúdo da Home sem dependência de ViewModel, o que permite o [Preview]. */
+@Composable
+private fun HomeContent(
+    examples: List<Example>,
+    onExampleClick: (Example) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Scaffold(modifier = modifier, topBar = { HomeTopBar() }) { padding ->
         ExampleList(
-            examples = viewModel.examples,
+            examples = examples,
             onExampleClick = onExampleClick,
             contentPadding = padding,
         )
@@ -89,4 +101,22 @@ private fun ExampleDescription(text: String) {
         style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier.padding(top = 4.dp),
     )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HomeScreenPreview() {
+    EstudosTheme {
+        HomeContent(
+            examples = listOf(
+                Example(
+                    id = "preview",
+                    title = "Exemplo de título",
+                    description = "Descrição curta do que o exemplo demonstra.",
+                    articleUrl = "",
+                ),
+            ),
+            onExampleClick = {},
+        )
+    }
 }

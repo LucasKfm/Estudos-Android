@@ -56,7 +56,7 @@ Regras:
 - Cada composable tem **uma responsabilidade** e um nome que diz o que ele faz (`Header()`, `Body()`, `Footer()`, `TabBar()`, `Button()` etc.).
 - A tela principal apenas **compõe** os blocos; o detalhe fica nos composables filhos.
 - Composables filhos recebem dados e callbacks por parâmetro (state hoisting) e aceitam `modifier: Modifier = Modifier`.
-- Incluir `@Preview` quando fizer sentido.
+- **Toda screen precisa de um `@Preview`** (função `private`, com o sufixo `Preview`, envolta no `EstudosTheme`). Composables filhos reutilizáveis também devem ter preview quando o visual não for trivial.
 
 ## Documentação
 
